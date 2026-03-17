@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AIDA shield icon">
+  <defs>
+    <linearGradient id="shieldBg" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#1f4f8f"/>
+      <stop offset="100%" stop-color="#12345d"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 4 10 13v17c0 15.8 9.4 24.7 22 30 12.6-5.3 22-14.2 22-30V13L32 4z" fill="url(#shieldBg)"/>
+  <path d="M32 9 14 16v14.2c0 13.2 7.7 20.9 18 25.4 10.3-4.5 18-12.2 18-25.4V16L32 9z" fill="none" stroke="#9ec5ff" stroke-width="2"/>
+  <text x="32" y="37" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="16" fill="#ffffff">B</text>
+</svg>

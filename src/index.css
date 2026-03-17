@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 215 44% 8%;
+    --foreground: 211 48% 93%;
+
+    --card: 214 38% 12%;
+    --card-foreground: 211 48% 93%;
+
+    --popover: 214 40% 11%;
+    --popover-foreground: 211 48% 93%;
+
+    --primary: 201 96% 64%;
+    --primary-foreground: 214 45% 10%;
+
+    --secondary: 215 32% 16%;
+    --secondary-foreground: 211 48% 93%;
+
+    --muted: 215 25% 20%;
+    --muted-foreground: 212 22% 65%;
+
+    --accent: 212 36% 22%;
+    --accent-foreground: 211 48% 93%;
+
+    --destructive: 357 79% 59%;
+    --destructive-foreground: 0 0% 100%;
+
+    --caution: 38 92% 54%;
+    --caution-foreground: 212 42% 12%;
+
+    --success: 146 64% 44%;
+    --success-foreground: 0 0% 100%;
+
+    --officer-p1: 204 97% 67%;
+    --officer-p2: 359 91% 72%;
+    --officer-p3: 151 73% 51%;
+    --officer-p4: 42 96% 62%;
+
+    --border: 212 28% 28%;
+    --input: 212 30% 26%;
+    --ring: 201 96% 64%;
+
+    --radius: 0.42rem;
+
+    --sidebar-background: 214 38% 11%;
+    --sidebar-foreground: 211 48% 93%;
+    --sidebar-primary: 201 96% 64%;
+    --sidebar-primary-foreground: 214 45% 10%;
+    --sidebar-accent: 215 32% 16%;
+    --sidebar-accent-foreground: 211 48% 93%;
+    --sidebar-border: 212 28% 28%;
+    --sidebar-ring: 201 96% 64%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  code,
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .tactical-panel {
+    @apply bg-card border border-border rounded-md;
+    box-shadow: inset 0 1px 0 hsl(209 64% 84% / 0.03), 0 3px 18px hsl(220 57% 3% / 0.36);
+  }
+
+  .status-active {
+    @apply bg-destructive/20 text-destructive border border-destructive/60;
+    animation: pulse-alert 2s ease-in-out infinite;
+  }
+
+  .status-contained {
+    @apply bg-caution/20 text-caution border border-caution/50;
+  }
+
+  .status-resolved {
+    @apply bg-success/20 text-success border border-success/50;
+  }
+
+  .mayday-border {
+    animation: mayday-flash 0.9s ease-in-out infinite;
+  }
+
+  .pulse-dot {
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse-alert {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes mayday-flash {
+  0%,
+  100% {
+    border-color: hsl(357 79% 59%);
+    box-shadow: 0 0 0 1px hsl(357 79% 59% / 0.4), 0 0 15px hsl(357 79% 59% / 0.35);
+  }
+  50% {
+    border-color: hsl(357 79% 59% / 0.2);
+    box-shadow: none;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.6;
+  }
+}
